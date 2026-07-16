@@ -86,7 +86,15 @@ import cors from "cors";
 const app = express();
 
 // Middleware
-app.use(cors())
+// Restrict CORS to trusted origins instead of allowing every origin.
+// Set ALLOWED_ORIGINS in your .env as a comma-separated list, e.g.
+// ALLOWED_ORIGINS=http://localhost:5173,https://yourdomain.com
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 const port = process.env.PORT || 3000;
