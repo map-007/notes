@@ -46,7 +46,13 @@ MongoDB URI to connect with projects.
   mongodb://127.0.0.1:27017
 ```
 
-### Configure MongoDB Authentication ( Optional )
+### Configure MongoDB Authentication ( Recommended )
+
+> **Security note:** Only open port 27017 in the firewall if a remote host genuinely
+> needs direct database access. If MongoDB and your backend run on the same VPS, keep
+> MongoDB bound to `127.0.0.1` and do **not** run `sudo ufw allow 27017` — exposing an
+> unauthenticated MongoDB to the internet is a critical vulnerability. Always enable
+> authentication (below) before allowing any external access.
 
 #### Allowing MongoDB through firewall
 
